@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Бізбен байланыс</title>
+<style>
+  :root {
+    --bg: #fff6fb;
+    --card: #ffffff;
+    --accent: #ff8fc1;
+    --muted: #9b7a8c;
+    font-family: "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg), #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(255, 160, 200, 0.15);
+    padding: 34px;
+    box-sizing: border-box;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    margin-top: 0;
+    color: #6c2750;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  p.lead {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6c2750;
+    font-size: 16px;
+  }
+
+  .info-item span {
+    font-weight: 600;
+    color: #50223a;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  a.btn {
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--accent), #ff66aa);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+  }
+
+  a.btn:hover { opacity: 0.9; }
+
+  iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 12px;
+    margin-top: 16px;
+  }
+
+  .back-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffb0d8, #ff8fc1);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: opacity 0.2s ease;
+    text-decoration: none;
+  }
+
+  .back-btn:hover {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Бізбен байланыс</h1>
+    <p class="lead">Сізді Honey Salon-да әрдайым қуана қарсы аламыз 💕</p>
+
+    <div class="info">
+      <div class="info-item">📍 <span>Мекенжай:</span> Шымкент қаласы,проспект Республики,13</div>
+      <div class="info-item">📞 <span>Телефон:</span> +7 771 238 7258</div>
+      <div class="info-item">⏰ <span>Жұмыс уақыты:</span> 9:00 — 21:00</div>
+    </div>
+
+    <div class="buttons">
+      <a href="https://wa.me/77712387258" class="btn" target="_blank">💬 WhatsApp</a>
+      <a href="https://www.instagram.com/aidados_nails?igsh=cDFvZjVtY3E4Zng2" class="btn" target="_blank">📸 Instagram</a>
+    </div>
+
+   <h2 style="text-align:center; color:#6c2750; margin-top:36px; margin-bottom:14px;">
+  Бізді қалай табуға болады
+</h2>
+
+<div style="max-width:900px; margin:0 auto;">
+  <iframe
+    src="https://www.google.com/maps?q=%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8+13,+%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82&output=embed"
+    width="100%"
+    height="450"
+    style="border:0;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+    <div style="text-align:center;">
+      <a href="index.html" class="back-btn">⬅ Басты бетке</a>
+    </div>
+  </div>
+
+</body>
+</html>

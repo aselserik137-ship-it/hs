@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Мерей Ермұратқызы — Жұмыстары</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffe6f0,#fddde6);
+}
+.main{
+    display:flex;
+    gap:40px;
+    padding:40px;
+    max-width:1400px;
+    margin:auto;
+}
+.profile{
+    width:320px;
+    background:#fff;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    height:fit-content;
+    position:sticky;
+    top:30px;
+}
+.profile img{
+    width:200px;
+    height:240px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid #f8bcd0;
+}
+.profile h2{
+    color:#b84e7b;
+    margin:15px 0 10px;
+}
+.profile p{
+    font-size:16px;
+    margin:6px 0;
+}
+.insta{
+    display:inline-block;
+    margin-top:15px;
+    background:#e75480;
+    color:#fff;
+    padding:10px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-size:16px;
+}
+.insta:hover{background:#ff92b7}
+
+.gallery{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:25px;
+}
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid #f8bcd0;
+    cursor:pointer;
+    transition:0.3s;
+}
+.gallery img:hover{transform:scale(1.05)}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    z-index:999;
+}
+.modal img{
+    display:block;
+    margin:80px auto;
+    max-width:85%;
+    max-height:85%;
+    border-radius:20px;
+}
+.close{
+    position:absolute;
+    top:30px;
+    right:40px;
+    font-size:40px;
+    color:#fff;
+    cursor:pointer;
+}
+.back{
+    position:fixed;
+    bottom:30px;
+    left:30px;
+    background:#ff69b4;
+    color:#fff;
+    padding:14px 28px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+.back:hover{background:#ff1493}
+
+@media(max-width:900px){
+    .main{flex-direction:column}
+    .profile{width:100%;position:static}
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- LEFT INFO -->
+    <div class="profile">
+        <img src="m11.jpg">
+        <h2>Таскинова Диана</h2>
+            <p><b>Қызметтері:</b> Бет терісін тазалау, Шугаринг</p>
+            <p><b>Санаты:</b> Мастер</p>
+            <p><b>Жұмыс тәжірибесі:</b> 3 жыл</p>
+           
+    </div>
+
+    <!-- RIGHT WORKS -->
+    <div class="gallery">
+        <img src="https://i.pinimg.com/736x/e6/25/e6/e625e6fe300284c513f2fca907ca2ceb.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/a5/00/88/a5008855dcaa851ae95172bc0b54f1ad.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/1200x/3f/bd/85/3fbd8545aa746a2ebd71ea8b33879385.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/6f/a9/3c/6fa93cc1c7d21b17fc9a6a28852553a2.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/1200x/b8/4d/3c/b84d3ca0d55dc1cf8622ed09886b0eb6.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/44/3f/c0/443fc0525057d126f2c2401d92eb1770.jpg" onclick="openImg(this)">
+
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeImg()">
+    <span class="close">&times;</span>
+    <img id="modalImg">
+</div>
+
+<a href="services.html" class="back">← Артқа</a>
+
+<script>
+function openImg(img){
+    modal.style.display="block";
+    modalImg.src=img.src;
+}
+function closeImg(){
+    modal.style.display="none";
+}
+</script>
+
+</body>
+</html>

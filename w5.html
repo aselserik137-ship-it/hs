@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Мерей Ермұратқызы — Жұмыстары</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffe6f0,#fddde6);
+}
+.main{
+    display:flex;
+    gap:40px;
+    padding:40px;
+    max-width:1400px;
+    margin:auto;
+}
+.profile{
+    width:320px;
+    background:#fff;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    height:fit-content;
+    position:sticky;
+    top:30px;
+}
+.profile img{
+    width:200px;
+    height:240px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid #f8bcd0;
+}
+.profile h2{
+    color:#b84e7b;
+    margin:15px 0 10px;
+}
+.profile p{
+    font-size:16px;
+    margin:6px 0;
+}
+.insta{
+    display:inline-block;
+    margin-top:15px;
+    background:#e75480;
+    color:#fff;
+    padding:10px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-size:16px;
+}
+.insta:hover{background:#ff92b7}
+
+.gallery{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:25px;
+}
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid #f8bcd0;
+    cursor:pointer;
+    transition:0.3s;
+}
+.gallery img:hover{transform:scale(1.05)}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    z-index:999;
+}
+.modal img{
+    display:block;
+    margin:80px auto;
+    max-width:85%;
+    max-height:85%;
+    border-radius:20px;
+}
+.close{
+    position:absolute;
+    top:30px;
+    right:40px;
+    font-size:40px;
+    color:#fff;
+    cursor:pointer;
+}
+.back{
+    position:fixed;
+    bottom:30px;
+    left:30px;
+    background:#ff69b4;
+    color:#fff;
+    padding:14px 28px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+.back:hover{background:#ff1493}
+
+@media(max-width:900px){
+    .main{flex-direction:column}
+    .profile{width:100%;position:static}
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- LEFT INFO -->
+    <div class="profile">
+        <img src="m5.jpg">
+        <h2>Сайлаубаева Нұрай</h2>
+            <p><b>Қызметтері:</b> Кірпікті ұзарту, Кірпіктерді ламинациялау</p>
+            <p><b>Санаты:</b> ВИП-мастер</p>
+            <p><b>Жұмыс тәжірибесі:</b> 6 жыл</p>
+           
+    </div>
+
+    <!-- RIGHT WORKS -->
+    <div class="gallery">
+        <img src="https://avatars.mds.yandex.net/get-ydo/3918388/2a00000193cf1590b585f0f8e50b76dd63c2/diploma" onclick="openImg(this)">
+<img src="https://avatars.mds.yandex.net/get-ydo/12406519/2a00000194e4d472aad4047cfd5dd2367bd9/diploma" onclick="openImg(this)">
+<img src="https://avatars.mds.yandex.net/get-ydo/3904573/2a00000192717161187ae6d52a101c6fe990/diploma" onclick="openImg(this)">
+<img src="https://i.okcdn.ru/i?r=CICTQJv1RQZIqEhgaodSdwXDuM3GZe1iHeYRn5-PugXakVmNCNi37ifwgtb7oADoN4OKHrnY5S0CvMVPgr4AXfzGz0fcPbRyzsKM-12II6EeuytRKCRyatB6lGwkWVotF7FZSb86z3JRzt4JNJQKM37Tm4SaanPaOpK0F5F70FGgALA_8Kc0L_AuPPSkcy66q-iXBiUAAAAp" onclick="openImg(this)">
+<img src="https://avatars.mds.yandex.net/i?id=577cabf6ce2fd9efc86061de68de3045_l-5097070-images-thumbs&n=13" onclick="openImg(this)">
+<img src="https://avatars.mds.yandex.net/i?id=55b56210fa96e9baca8109196600b98dee7d18ee-5175337-images-thumbs&n=13" onclick="openImg(this)">
+
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeImg()">
+    <span class="close">&times;</span>
+    <img id="modalImg">
+</div>
+
+<a href="services.html" class="back">← Артқа</a>
+
+<script>
+function openImg(img){
+    modal.style.display="block";
+    modalImg.src=img.src;
+}
+function closeImg(){
+    modal.style.display="none";
+}
+</script>
+
+</body>
+</html>

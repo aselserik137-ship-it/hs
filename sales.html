@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Акциялар | Сұлулық салоны</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#fff0f6;
+  color:#333;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  padding:40px 20px;
+  color:white;
+  text-align:center;
+  position:relative;
+}
+header h1{margin:0;font-size:38px}
+header p{margin-top:10px;font-size:18px}
+
+/* BACK */
+.back-btn{
+  position:absolute;
+  left:20px;
+  top:25px;
+  background:white;
+  color:#ff1493;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+.back-btn:hover{transform:scale(1.05)}
+
+/* CARDS */
+.container{
+  max-width:1300px;
+  margin:50px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  border-radius:26px;
+  padding:32px;
+  box-shadow:0 10px 30px rgba(255,105,180,.35);
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px)}
+
+.card h2{
+  margin-top:0;
+  color:#ff1493;
+  font-size:26px;
+}
+.card p{
+  font-size:16px;
+  line-height:1.6;
+}
+
+.time{
+  margin-top:14px;
+  font-weight:bold;
+  color:#e75480;
+}
+
+.book{
+  display:inline-block;
+  margin-top:20px;
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  color:white;
+  padding:14px 38px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:bold;
+  box-shadow:0 6px 20px rgba(255,20,147,.5);
+}
+.book:hover{transform:scale(1.05)}
+
+@media(max-width:600px){
+  header h1{font-size:28px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="back-btn">← Артқа</a>
+  <h1>Акциялар</h1>
+  <p>Сұлулықты тиімді бағамен таңдаңыз ✨</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🎀 Маникюр + Қас түзету</h2>
+    <p>Екі қызметті бірге алсаңыз — <b>20% жеңілдік</b>.</p>
+    <div class="time">1–15 қаңтар</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>💅 Маникюр + Педикюр</h2>
+    <p>Кешенді күтімге <b>15% жеңілдік</b>.</p>
+    <div class="time">Ай бойы</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>👁 Кірпік акциясы</h2>
+    <p>Кірпіктерді ұзарту + ламинация <b>тегін</b>.</p>
+    <div class="time">5–25 қаңтар</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>💄 Макияж + Шаш сәндеу</h2>
+    <p>Арнайы пакетке <b>15% жеңілдік</b>.</p>
+    <div class="time">10–31 қаңтар</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>🌸 Туған күн иелеріне</h2>
+    <p>Туған күніңізге ±5 күн — <b>10% жеңілдік</b>.</p>
+    <div class="time">Жеке ұсыныс</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>✨ Алғашқы жазылу</h2>
+    <p>Салонға алғаш келсеңіз — <b>10% жеңілдік</b>.</p>
+    <div class="time">Тұрақты</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>👭 Құрбылармен кел</h2>
+    <p>2 адам бірге келсе — әрқайсысына <b>10%</b>.</p>
+    <div class="time">Ай сайын</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>🌙 Кешкі уақыт акциясы</h2>
+    <p>18:00 кейін жазылсаңыз — <b>10% жеңілдік</b>.</p>
+    <div class="time">Күн сайын</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+  <div class="card">
+    <h2>💖 Тұрақты клиент</h2>
+    <p>5 рет келген соң — келесі қызметке <b>15%</b>.</p>
+    <div class="time">Жинақталады</div>
+    <a href="booking.html" class="book">Жазылу</a>
+  </div>
+
+</div>
+
+</body>
+</html>

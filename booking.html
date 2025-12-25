@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жазылу</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#fff6fb;
+}
+.container{
+  max-width:480px;
+  margin:40px auto;
+  background:#fff;
+  padding:26px;
+  border-radius:18px;
+  box-shadow:0 8px 30px rgba(255,140,190,.25);
+}
+h2{text-align:center;color:#d14f8b}
+label{display:block;margin-top:14px;font-size:14px}
+select,input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:10px;
+  border:1px solid #e4cadd;
+  font-size:15px;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:18px;
+  border:none;
+  border-radius:12px;
+  background:#ff8fc1;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+.back{
+  background:#ddd;
+  color:#000;
+}
+.toast{
+  position:fixed;
+  bottom:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff8fc1;
+  color:#fff;
+  padding:16px 22px;
+  border-radius:16px;
+  font-size:15px;
+  transition:.4s;
+  text-align:center;
+}
+.toast.show{bottom:25px}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Жазылу</h2>
+
+<form id="bookingForm">
+
+<input type="hidden" name="email" id="userEmail">
+<input type="hidden" name="name" id="userName">
+
+<label>Қызмет</label>
+<select id="service" name="service" required onchange="filterMasters()">
+<option value="">Таңдаңыз</option>
+<option value="Маникюр">Маникюр</option>
+<option value="Қас түзету">Қас түзету</option>
+<option value="Макияж">Макияж</option>
+<option value="Шаш сәндеу">Шаш сәндеу</option>
+<option value="Кірпік">Кірпіктер</option>
+<option value="Шугаринг">Шугаринг</option>
+<option value="Бет">Бет терісін тазалау</option>
+</select>
+
+<label>Мастер</label>
+<select id="master" name="master" required>
+<option value="">Алдымен қызмет таңдаңыз</option>
+</select>
+
+<label>Күні</label>
+<input type="date" id="date" name="date" required>
+
+<label>Уақыты</label>
+<input type="time" id="time" name="time" required>
+
+<button type="submit">Жазылу</button>
+<button type="button" class="back" onclick="location.href='index.html'">← Артқа</button>
+
+</form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// 🔒 аккаунтсыз кіргізбеу
+if(!localStorage.getItem("currentUser")){
+  location.href="login.html";
+}
+
+const user = JSON.parse(localStorage.getItem("currentUser"));
+userEmail.value = user.email;
+userName.value  = user.name;
+
+// 🔗 услуга → мастер
+const masters = {
+  "Маникюр":["Мерей Ермұратқызы","Ержан Айсәуле","Сайлаубаева Әсем","Бекбай Ажар","Файзуллаева Улдана","Қыдырбай Арай"],
+  "Қас түзету":["Мерей Ермұратқызы","Ержан Айсәуле","Жанар Қайыржанқызы","Сейдахмет Ақбиназ"],
+  "Макияж":["Жанар Қайыржанқызы","Серікбай Аяжан","Базарбай Меруерт"],
+  "Шаш сәндеу":["Жанар Қайыржанқызы","Базарбай Меруерт"],
+  "Кірпік":["Сайлаубаева Нұрай","Серікбай Аяжан","Сейдахмет Ақбиназ"],
+  "Шугаринг":["Ержан Айсәуле","Сайлаубаева Әсем","Таскинова Диана"],
+  "Бет":["Мерей Ермұратқызы","Сайлаубаева Әсем","Файзуллаева Улдана"]
+};
+
+function filterMasters(){
+  master.innerHTML='<option value="">Таңдаңыз</option>';
+  (masters[service.value]||[]).forEach(m=>{
+    master.innerHTML+=`<option>${m}</option>`;
+  });
+}
+
+// 📩 форма жіберу (Formspree redirect жоқ)
+bookingForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const bookings = JSON.parse(localStorage.getItem("bookings"))||[];
+
+  if(bookings.find(b=>b.master===master.value && b.date===date.value && b.time===time.value)){
+    alert("Бұл уақытта мастер бос емес!");
+    return;
+  }
+
+  bookings.push({
+    email:user.email,
+    name:user.name,
+    service:service.value,
+    master:master.value,
+    date:date.value,
+    time:time.value
+  });
+
+  localStorage.setItem("bookings",JSON.stringify(bookings));
+
+  await fetch("https://formspree.io/f/xvzpjzln",{
+    method:"POST",
+    headers:{ "Accept":"application/json" },
+    body:new FormData(bookingForm)
+  });
+
+  toast.innerHTML="✅ <b>Сәтті жазылдыңыз!</b><br>Біз сізбен хабарласамыз 💖";
+  toast.classList.add("show");
+  bookingForm.reset();
+
+  setTimeout(()=>toast.classList.remove("show"),4000);
+});
+</script>
+
+</body>
+</html>

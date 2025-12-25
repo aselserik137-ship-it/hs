@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Honey Beauty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',Arial;
+  background:url("bg.jpg") no-repeat center center fixed;
+  background-size:cover;
+  color:white;
+  text-align:center;
+}
+
+/* ===== АККАУНТ ===== */
+.account{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:50;
+  color:white;
+  text-decoration:none;
+  padding:14px 30px;
+  border-radius:40px;
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  box-shadow:0 8px 25px rgba(255,20,147,.6);
+}
+
+/* ===== HEADER ===== */
+header{
+  padding-top:360px;
+  position:relative;
+  z-index:5;
+}
+
+.subtitle{
+  font-size:26px;
+  margin-bottom:45px;
+  text-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+
+/* ===== МЕНЮ ===== */
+nav{
+  position:relative;
+  z-index:20;
+}
+
+nav a{
+  display:inline-block;
+  margin:12px;
+  padding:22px 42px;
+  font-size:18px;
+  font-weight:bold;
+  text-decoration:none;
+  color:black;
+  background:white;
+  border-radius:45px;
+  border:2px solid #f4a6c1;
+  transition:.3s;
+}
+nav a:hover{
+  background:#f4a6c1;
+  color:white;
+  transform:translateY(-4px);
+}
+
+/* ===== ЖАЗЫЛУ ===== */
+.record{
+  display:inline-block;
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  color:white;
+  padding:20px 200px;
+  border-radius:70px;
+  font-size:30px;
+  text-decoration:none;
+  box-shadow:0 15px 35px rgba(255,20,147,.6);
+  transition:.3s;
+}
+.record:hover{transform:scale(1.05)}
+
+/* ===== CHAT BUTTON ===== */
+#chatBtn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  color:white;
+  font-size:30px;
+  line-height:70px;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(255,20,147,.7);
+  z-index:100;
+}
+
+/* ===== CHAT BOX ===== */
+#chatBox{
+  position:fixed;
+  bottom:120px;
+  right:25px;
+  width:360px;
+  backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.9);
+  border-radius:22px;
+  box-shadow:0 25px 60px rgba(0,0,0,.4);
+  overflow:hidden; /* 🔴 МІНДЕТТІ */
+  display:none;
+  z-index:200;
+}
+
+#chatInput{
+  width:100%;
+  border:none;
+  padding:14px 16px;
+  outline:none;
+  font-size:14px;
+  box-sizing:border-box;
+  border-radius:0 0 22px 22px; /* 🔴 ТЕК ТӨМЕНГІ */
+  background:#fff;
+}
+
+@keyframes fade{
+  from{transform:translateY(20px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+#chatHeader{
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  color:white;
+  padding:16px;
+  border-radius:22px 22px 0 0;
+  font-weight:bold;
+  font-size:16px;
+}
+
+#chatBody{
+  padding:14px;
+  height:280px;
+  overflow:auto;
+  font-size:14px;
+}
+
+#chatInput{
+  width:100%;
+  border:none;
+  padding:14px;
+  outline:none;
+  font-size:14px;
+  border-radius:0 0 22px 22px;
+}
+
+/* ===== CHAT MESSAGES ===== */
+.bot{
+  background:#f3f3f3;
+  padding:10px 14px;
+  border-radius:14px;
+  margin:8px 0;
+  color:#000;
+}
+
+.user{
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  padding:10px 14px;
+  border-radius:14px;
+  margin:8px 0;
+  text-align:right;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<a href="account.html" class="account">Жеке кабинет</a>
+
+<header>
+  <div class="subtitle">Сұлулық — өзіңді жақсы көруден басталады</div>
+
+  <nav>
+    <a href="about.html">БІЗ ТУРАЛЫ</a>
+    <a href="services.html">ҚЫЗМЕТТЕР</a>
+    <a href="sales.html">АКЦИЯЛАР</a>
+    <a href="reviews.html">ПІКІРЛЕР</a>
+    <a href="contacts.html">БАЙЛАНЫС</a>
+    <a href="shop.html">ДҮКЕН</a>
+  </nav>
+
+  <br><br>
+  <a href="booking.html" class="record">ЖАЗЫЛУ</a>
+</header>
+
+<!-- CHAT -->
+<div id="chatBtn" onclick="toggleChat()">💬</div>
+
+<div id="chatBox">
+  <div id="chatHeader">🐝 Honey AI</div>
+  <div id="chatBody">
+    <div class="bot">Сәлем! Мен Honey салонының виртуалды көмекшісімін 🌸</div>
+  </div>
+  <input id="chatInput" placeholder="Сұрағыңызды жазыңыз..." onkeydown="send(event)">
+</div>
+
+<script>
+function toggleChat(){
+  let box=document.getElementById("chatBox");
+  box.style.display=box.style.display=="none"?"block":"none";
+}
+
+function send(e){
+  if(e.key==="Enter"){
+    let input=document.getElementById("chatInput");
+    let text=input.value.toLowerCase();
+    input.value="";
+    chat("user",text);
+
+    let reply="Кешіріңіз, бұл сұрақ бойынша администратор көмектеседі 🌸";
+
+    if(text.includes("маникюр"))
+  reply="Маникюр — 5 000 тг 💅\n\nБіздің маникюр қызметі қол тырнақтарының саулығы мен сұлулығын сақтауға бағытталған. Классикалық, аппараттық және гель-лак түрлері бар. Барлық құралдар стерильді, ал материалдар премиум сапалы. Нәтиже 2–3 аптаға дейін сақталады.";
+
+else if(text.includes("педикюр"))
+  reply="Педикюр — 7 000 тг 🦶\n\nПедикюр қызметі аяқ терісін жұмсартып, тырнақты әдемі қалыпқа келтіреді. Аппараттық және классикалық педикюр бар. Ұзақ жүргеннен кейін демалыс пен жайлылық сыйлайды.";
+
+else if(text.includes("кірпік"))
+  reply="Кірпік ұзарту — 9 000 тг 👁️\n\nКірпіктерді ұзарту бет әлпетіңізді айқын әрі тартымды етеді. Бізде классикалық, 2D, 3D және голливуд эффектілері бар. Кірпіктер табиғи көрінеді және 3–4 аптаға дейін сақталады.";
+
+else if(text.includes("қас"))
+  reply="Қас түзету — 3 000 тг ✨\n\nҚас түзету бет пішінін айқындайды. Біз қасты формаға келтіру, бояу және ламинация қызметтерін ұсынамыз. Табиғи әрі жинақы көрініс кепілдендірілген.";
+
+else if(text.includes("макияж"))
+  reply="Макияж — 10 000 тг 💄\n\nКүнделікті, кешкі және той макияжы бар. Теріңіздің түріне сай кәсіби косметика қолданылады. Макияж ұзақ сақталып, фотосуретте мінсіз көрінеді.";
+
+else if(text.includes("шаш"))
+  reply="Шаш сәндеу — 8 000 тг 💇‍♀️\n\nШаш сәндеу қызметіне укладка, локон, кешкі шаш үлгісі кіреді. Шашыңызға көлем беріп, образды толықтырады. Барлық құралдар шашты күйдірмейді.";
+
+else if(text.includes("шугаринг"))
+  reply="Шугаринг — 6 000 тг 🍯\n\nШугаринг — табиғи қант пастасымен жасалатын эпиляция. Теріні жарақаттамайды және ұзақ уақытқа тегіс етеді. Сезімтал теріге де жарайды.";
+
+else if(text.includes("бет"))
+  reply="Бет терісін тазалау — 8 000 тг 🧖‍♀️\n\nБұл процедура теріні терең тазартып, демалдырады. Комедондарды кетіріп, теріге балғын көрініс береді. Процедурадан кейін тері жарқырап тұрады.";
+
+else if(text.includes("ламин"))
+  reply="Кірпікті ламинациялау — 7 000 тг 🌿\n\nЛаминация кірпікті күшейтіп, табиғи иілу береді. Арнайы витаминді құрам кірпікті қоректендіреді. 1,5 айға дейін әсері сақталады.";
+
+else if(text.includes("адрес"))
+  reply="📍 Адрес: Астана қаласы, Абая көшесі 25\n\nСалон қала орталығында орналасқан. Қоғамдық көлікпен де, жеке көлікпен де жету ыңғайлы. Жақын жерде автотұрақ бар.";
+
+else if(text.includes("уақыты"))
+  reply="⏰ Жұмыс уақыты: күн сайын 09:00–21:00\n\nАлдын ала жазылу ұсынылады. Демалыссыз жұмыс істейміз, сізге ыңғайлы уақытты таңдай аласыз.";
+
+else if(text.includes("иесі"))
+  reply="Салонның негізін қалаушы — Серікбайқызы Әсел 🌸\n\n18 жасында өз арманын жүзеге асырған жас кәсіпкер. Сұлулық саласына деген махаббатпен ашылған салон әр клиентке ерекше көңіл бөледі.";
+
+else if(text.includes("ашылған"))
+  reply="Салон 11.11.2025 жылы ашылды 🎉\n\nҚысқа уақыт ішінде тұрақты клиенттерге ие болып, сенімге кірді. Басты мақсат — сапа мен жайлылық.";
+
+else if(text.includes("мастер"))
+  reply="Біздің салонда 11 кәсіби мастер жұмыс істейді 👩‍🎨\n\nӘр мастер өз саласының маманы. Тәжірибесі 3–7 жыл аралығында. Үнемі біліктілігін арттырып отырады.";
+
+else if(text.includes("қызмет"))
+  reply="Бізде 8 түрлі қызмет бар 💖\n\nМаникюр, педикюр, кірпік, қас, макияж, шаш сәндеу, шугаринг және бет тазалау. Барлығы бір жерде — ыңғайлы әрі тиімді.";
+
+else if(text.includes("баға"))
+  reply="Бағалар орташа және қолжетімді 💰\n\nСапаға сай әділ баға ұсынамыз. Акциялар мен жеңілдіктер тұрақты түрде өткізіледі.";
+
+else if(text.includes("акция"))
+  reply="🎁 Акциялар бар!\n\nАй сайын арнайы ұсыныстар, кешенді қызметтерге жеңілдіктер жасалады. Толығырақ «Акциялар» бөлімінен көре аласыз.";
+
+else if(text.includes("жазылу"))
+  reply="Жазылу өте оңай 📅\n\nСайт арқылы немесе осы чатта қызмет атауын жазсаңыз жеткілікті. Администратор сізбен хабарласады.";
+
+else if(text.includes("төлем"))
+  reply="Төлем қолма-қол және аударым арқылы қабылданады 💳\n\nKaspi, банк аударымы және қолма-қол төлеу мүмкіндігі бар.";
+
+else if(text.includes("гигиена"))
+  reply="Гигиена — біздің басты қағидамыз 🧼\n\nБарлық құралдар стерильденеді, бір реттік материалдар қолданылады.";
+
+else if(text.includes("балалар"))
+  reply="Балаларға арналған қызметтер де бар 👧\n\nЖеңіл шаш сәндеу және күтім қызметтері ұсынылады.";
+
+else if(text.includes("кофе"))
+  reply="Клиенттерге тегін кофе мен шай ☕\n\nСалонда жайлы атмосфера мен демалыс сезімі бар.";
+
+else if(text.includes("бренд"))
+  reply="Біз тек сенімді брендтермен жұмыс істейміз 💎\n\nL’Oreal, Kerastase, Kodi, Nika Nagel сияқты сапалы өнімдер қолданылады.";
+
+else if(text.includes("онлайн"))
+  reply="Онлайн жазылу қолжетімді 🌐\n\nСайт арқылы тәулік бойы жазыла аласыз.";
+
+else if(text.includes("орын"))
+  reply="Салонда бір уақытта бірнеше клиентке қызмет көрсетуге арналған кең орын бар 🛋️\n\nӘр аймақ жеке бөлінген, бір-біріне кедергі келтірмейді. Жайлы креслолар, жарық пен тыныш атмосфера қарастырылған.";
+
+else if(text.includes("күту"))
+  reply="Күту аймағы өте жайлы ☁️\n\nЖұмсақ дивандар, журналдар, Wi-Fi және музыка бар. Күтудің өзі демалысқа айналады.";
+
+else if(text.includes("консультация"))
+  reply="Әр қызмет алдында тегін консультация беріледі 💬\n\nМастер сіздің қалауыңызды тыңдап, ең қолайлы нұсқаны ұсынады.";
+
+else if(text.includes("табиғи"))
+  reply="Табиғи эффектке ерекше көңіл бөлеміз 🌿\n\nБарлық қызметтер бет әлпетті бұзбай, табиғи сұлулықты айқындауға бағытталған.";
+
+else if(text.includes("той"))
+  reply="Тойға арналған арнайы образдар бар 👰\n\nМакияж, шаш сәндеу және толық образ бір жерде жасалады.";
+
+else if(text.includes("фото"))
+  reply="Фотосессияға арналған макияж қызметі бар 📸\n\nКамерада мінсіз көрінетін кәсіби техника қолданылады.";
+
+else if(text.includes("жүктілік"))
+  reply="Жүкті әйелдерге қауіпсіз қызметтер ұсынылады 🤍\n\nАрнайы жұмсақ материалдар қолданылады.";
+
+else if(text.includes("аллергия"))
+  reply="Аллергиясы бар клиенттерге жеке тәсіл бар 🌸\n\nАлдын ала ескерсеңіз, гипоаллергенді өнімдер таңдалады.";
+
+else if(text.includes("сертификат"))
+  reply="Барлық мастерлер сертификатталған 📜\n\nКәсіби курстардан өткен, тәжірибелі мамандар.";
+
+else if(text.includes("оқыту"))
+  reply="Болашақта оқыту курстары жоспарланған 🎓\n\nМаникюр және кірпік бағыттары бойынша.";
+
+else if(text.includes("жаңарту"))
+  reply="Материалдар үнемі жаңартылып отырады ♻️\n\nЕскі өнімдер қолданылмайды.";
+
+else if(text.includes("брон"))
+  reply="Бронь жасауға болады ⏳\n\nАлдын ала уақытты сақтап қоямыз.";
+
+else if(text.includes("кешігу"))
+  reply="Кешіккен жағдайда хабарласу маңызды ⏰\n\nМастер уақытын соған сай реттейді.";
+
+else if(text.includes("жеке"))
+  reply="Жеке кабинет форматында қызмет алуға болады 🔒\n\nТолық құпиялылық сақталады.";
+
+else if(text.includes("вип"))
+  reply="VIP қызмет пакеттері бар 💎\n\nЖеке мастер, тыныш орта, премиум күтім.";
+
+else if(text.includes("кешен"))
+  reply="Кешенді қызметтер тиімді 💝\n\nБірнеше қызметті бірге алсаңыз жеңілдік беріледі.";
+
+else if(text.includes("демалыс"))
+  reply="Салон — демалатын орын 🌸\n\nКүйзелістен арылып, өзіңізге уақыт арнайсыз.";
+
+else if(text.includes("музыка"))
+  reply="Жайлы музыка ойнап тұрады 🎶\n\nТыныш әрі релаксациялық атмосфера.";
+
+else if(text.includes("баланс"))
+  reply="Баға мен сапа теңгерімі сақталған ⚖️\n\nАртық төлем жоқ.";
+
+else if(text.includes("жинақ"))
+  reply="Тұрақты клиенттерге жинақ жүйесі бар 🎁\n\nӘр келген сайын бонус жиналады.";
+
+else if(text.includes("сыйлық"))
+  reply="Сыйлық сертификаттары бар 🎀\n\nЖақындарыңызға тамаша сый.";
+
+else if(text.includes("таңдау"))
+  reply="Қызмет таңдауға көмектесеміз 🌷\n\nКүмән болса — сұраңыз.";
+
+else if(text.includes("тазалық"))
+  reply="Салон күн сайын тазаланады ✨\n\nСанитарлық талаптар толық сақталады.";
+
+else if(text.includes("қауіпсіздік"))
+  reply="Қауіпсіздік — басты назарда 🛡️\n\nБарлық процедура қауіпсіз.";
+
+else if(text.includes("стиль"))
+  reply="Салон интерьері люкс стильде 🕯️\n\nЭстетика мен жайлылық үйлескен.";
+
+else if(text.includes("жазба"))
+  reply="Жазбаны өзгертуге болады 🔄\n\nАлдын ала хабарласыңыз.";
+
+else if(text.includes("ұсыныс"))
+  reply="Мастер жеке ұсыныс береді 🌼\n\nСіздің стиліңізге сай.";
+
+else if(text.includes("тренд"))
+  reply="Сән трендтерін қадағалаймыз 🔥\n\nЗаманауи техникалар қолданылады.";
+
+else if(text.includes("клиент"))
+  reply="Әр клиент біз үшін ерекше 💗\n\nҚұрмет пен жылылықпен қарсы аламыз.";
+
+else if(text.includes("пікір"))
+  reply="Клиент пікірлері біз үшін маңызды 💬\n\nӘр ұсыныс ескеріледі.";
+
+else if(text.includes("қамқор"))
+  reply="Қамқорлықты сезінесіз 🤍\n\nӘр деталь ойластырылған.";
+
+else if(text.includes("тұрақты"))
+  reply="Тұрақты клиенттер саны өсіп келеді 🌟\n\nБұл — сенімнің белгісі.";
+
+else if(text.includes("ерекше"))
+  reply="Әр қызмет — ерекше тәжірибе ✨\n\nҚарапайым салон емес.";
+
+else if(text.includes("жаңалық"))
+  reply="Жаңалықтар жиі қосылады 🆕\n\nҚызмет түрлері кеңейіп отырады.";
+
+else if(text.includes("жоспар"))
+  reply="Болашақта жаңа филиал жоспарланған 🏙️\n\nӨсу үстіндеміз.";
+
+else if(text.includes("қызметкер"))
+  reply="Қызметкерлер сыпайы және мейірімді 😊\n\nЖылы қарым-қатынас.";
+
+else if(text.includes("сұрақ"))
+  reply="Кез келген сұрақ қоюға болады ❓\n\nБіз ашықпыз.";
+
+else if(text.includes("онлайн"))
+  reply="Онлайн кеңес алуға болады 💻\n\nЧат арқылы жауап береміз.";
+
+else if(text.includes("дизайн"))
+  reply="Тырнақ дизайндары сан алуан 🎨\n\nҚалауыңызша жасаймыз.";
+
+else if(text.includes("ыңғайлы"))
+  reply="Барлығы клиентке ыңғайлы 🧘‍♀️\n\nҰсақ-түйекке дейін ойластырылған.";
+
+else if(text.includes("қайта"))
+  reply="Қайта келгіңіз келеді 💞\n\nСебебі атмосфера ерекше.";
+
+else if(text.includes("кәсіби"))
+  reply="Кәсіби деңгей жоғары 🏆\n\nНәтижеге жауап береміз.";
+
+else if(text.includes("сенім"))
+  reply="Сенім — басты құндылығымыз 🤝\n\nКлиенттер бізге қайта оралады.";
+
+else if(text.includes("ұсынылатын"))
+  reply="Басқаларға ұсынуға лайық 🌹\n\nБұл — ең үлкен баға.";  
+  
+else
+  reply="Сұрағыңызды нақтылап жазыңыз немесе батырмаларды қолданыңыз 🌸";
+  
+
+
+    setTimeout(()=>chat("bot",reply),400);
+  }
+}
+
+function chat(type,text){
+  let div=document.createElement("div");
+  div.className=type;
+  div.innerText=text;
+  document.getElementById("chatBody").appendChild(div);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Ержан Айсәуле — Жұмыстары</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffe6f0,#fddde6);
+}
+.main{
+    display:flex;
+    gap:40px;
+    padding:40px;
+    max-width:1400px;
+    margin:auto;
+}
+.profile{
+    width:320px;
+    background:#fff;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    height:fit-content;
+    position:sticky;
+    top:30px;
+}
+.profile img{
+    width:200px;
+    height:240px;
+    object-fit:cover;
+    border-radius:25px;
+    border:4px solid #f8bcd0;
+}
+.profile h2{
+    color:#b84e7b;
+    margin:15px 0 10px;
+}
+.profile p{
+    font-size:16px;
+    margin:6px 0;
+}
+.insta{
+    display:inline-block;
+    margin-top:15px;
+    background:#e75480;
+    color:#fff;
+    padding:10px 25px;
+    border-radius:25px;
+    text-decoration:none;
+    font-size:16px;
+}
+.insta:hover{background:#ff92b7}
+
+.gallery{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:25px;
+}
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid #f8bcd0;
+    cursor:pointer;
+    transition:0.3s;
+}
+.gallery img:hover{transform:scale(1.05)}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    z-index:999;
+}
+.modal img{
+    display:block;
+    margin:80px auto;
+    max-width:85%;
+    max-height:85%;
+    border-radius:20px;
+}
+.close{
+    position:absolute;
+    top:30px;
+    right:40px;
+    font-size:40px;
+    color:#fff;
+    cursor:pointer;
+}
+.back{
+    position:fixed;
+    bottom:30px;
+    left:30px;
+    background:#ff69b4;
+    color:#fff;
+    padding:14px 28px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+.back:hover{background:#ff1493}
+
+@media(max-width:900px){
+    .main{flex-direction:column}
+    .profile{width:100%;position:static}
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- LEFT INFO -->
+    <div class="profile">
+        <img src="m7.jpg">
+        <h2>Бекбай Ажар</h2>
+            <p><b>Қызметтері:</b> Қас түзету, Маникюр</p>
+            <p><b>Санаты:</b> Мастер</p>
+            <p><b>Жұмыс тәжірибесі:</b> 3 жыл</p>
+           
+    </div>
+
+    <!-- RIGHT WORKS -->
+    <div class="gallery">
+        
+<img src="https://i.pinimg.com/1200x/9d/2a/9b/9d2a9bec06c279927b9f3ddb57a3b484.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/ce/ee/3f/ceee3f10641bc25800e6163cc23e596a.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/32/f4/d5/32f4d54968443302aa1dde03429f3116.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/86/57/5e/86575e68ea233597e7e069ed0ec9579f.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/e2/79/66/e27966c2feb730f220f707daa9c1a32a.jpg" onclick="openImg(this)">
+<img src="https://i.pinimg.com/736x/d8/78/44/d878444b845825f03a41d25e273273aa.jpg" onclick="openImg(this)">
+
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeImg()">
+    <span class="close">&times;</span>
+    <img id="modalImg">
+</div>
+
+<a href="services.html" class="back">← Артқа</a>
+
+<script>
+function openImg(img){
+    modal.style.display="block";
+    modalImg.src=img.src;
+}
+function closeImg(){
+    modal.style.display="none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Аккаунт</title>
+<style>
+body{font-family:Arial;background:#fff6fb}
+.box{
+ max-width:500px;margin:40px auto;
+ background:#fff;padding:25px;border-radius:20px;
+}
+button{padding:10px 20px;border:none;border-radius:20px;
+ background:#ff69b4;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="box" id="profile"></div>
+
+<script>
+const email = localStorage.getItem("currentUser");
+if(!email) location.href="login.html";
+
+const users = JSON.parse(localStorage.getItem("users"))||[];
+const bookings = JSON.parse(localStorage.getItem("bookings"))||[];
+const user = users.find(u=>u.email===email);
+
+const userBookings = bookings.filter(b=>b.email===email);
+
+document.getElementById("profile").innerHTML=`
+<h2>${user.name}</h2>
+<p><b>Email:</b> ${user.email}</p>
+<p><b>Туған күні:</b> ${user.birthday || "көрсетілмеген"}</p>
+<p><b>Жазылу саны:</b> ${userBookings.length}</p>
+
+<h3>Келесі жазылымдар:</h3>
+${userBookings.map((b,i)=>`
+<div>
+${b.date} ${b.time} — ${b.master}
+<button onclick="cancel(${i})">Жою</button>
+</div>`).join("")}
+
+<br><br>
+<button onclick="logout()">Шығу</button>
+<a href="booking.html"><button>Жазылу</button></a>
+`;
+
+function cancel(i){
+  let all = JSON.parse(localStorage.getItem("bookings"))||[];
+  all.splice(i,1);
+  localStorage.setItem("bookings",JSON.stringify(all));
+  location.reload();
+}
+
+function logout(){
+  localStorage.removeItem("currentUser");
+  location.href="login.html";
+}
+</script>
+
+</body>
+</html>

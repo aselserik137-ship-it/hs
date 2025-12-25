@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Біз туралы — Honey Beauty Salon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:linear-gradient(180deg,#fff3f8,#ffffff);
+  color:#3b2a32;
+}
+
+header{
+  background:linear-gradient(135deg,#ff69b4,#ff1493);
+  padding:80px 20px;
+  text-align:center;
+  color:white;
+}
+header h1{
+  font-size:44px;
+  margin:0 0 15px;
+}
+header p{
+  font-size:20px;
+  max-width:900px;
+  margin:auto;
+  line-height:1.6;
+}
+
+section{
+  max-width:1150px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+.block{
+  background:white;
+  border-radius:30px;
+  padding:45px;
+  box-shadow:0 12px 35px rgba(255,105,180,.25);
+  margin-bottom:45px;
+}
+
+.owner{
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  gap:45px;
+  align-items:center;
+}
+
+.owner img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:28px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+.owner h2{
+  font-size:32px;
+  color:#d81b60;
+  margin-top:0;
+}
+
+.text{
+  font-size:17px;
+  line-height:1.75;
+  margin-top:15px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+  text-align:center;
+}
+
+.stat{
+  background:#fff6fb;
+  padding:35px 20px;
+  border-radius:22px;
+  box-shadow:0 6px 18px rgba(255,105,180,.18);
+}
+.stat h3{
+  font-size:38px;
+  margin:0;
+  color:#ff1493;
+}
+.stat p{
+  margin:10px 0 0;
+  font-size:16px;
+}
+
+.list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+  margin-top:25px;
+}
+.item{
+  background:#fff8fc;
+  padding:18px 22px;
+  border-radius:18px;
+  box-shadow:0 4px 14px rgba(255,105,180,.15);
+  font-size:16px;
+}
+
+.cta{
+  text-align:center;
+  margin-top:50px;
+}
+.cta a{
+  background:#ff1493;
+  color:white;
+  padding:18px 65px;
+  font-size:22px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 10px 30px rgba(255,20,147,.45);
+}
+
+@media(max-width:900px){
+  .owner{grid-template-columns:1fr}
+  header h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Honey Beauty Salon</h1>
+  <p>
+    Сұлулық — бұл тек сыртқы көрініс емес.  
+    Бұл — өзіңе деген сенім, өзіңді бағалау және өзіңе уақыт бөлу.
+  </p>
+</header>
+
+<section>
+
+<!-- НЕГІЗІН ҚАЛАУШЫ -->
+<div class="block owner">
+  <img src="m0.jpg" alt="Серікбайқызы Әсел">
+  <div>
+    <h2>Салон негізін қалаушы — Серікбайқызы Әсел</h2>
+    <p class="text">
+      Серікбайқызы Әсел — Honey Beauty Salon-ның идея авторы әрі негізін қалаушы.
+      Жасы небәрі <b>18-де</b> болса да, ол сұлулық индустриясына үлкен мақсатпен,
+      нақты көзқараспен және жоғары жауапкершілікпен келді.
+    </p>
+    <p class="text">
+      Әсел үшін бұл салон — жай ғана бизнес емес. Бұл — әйелдердің өздерін
+      сенімді, әдемі және бақытты сезінуі үшін құрылған кеңістік.
+      Әрбір деталь, әрбір қызмет, әрбір мастер — бәрі оның жеке бақылауында.
+    </p>
+    <p class="text">
+      Жас кәсіпкер ретінде Әсел заманауи трендтерді, клиент психологиясын
+      және сервис мәдениетін біріктіре отырып,
+      Қазақстандағы жаңа буын сұлулық салондарының үлгісін жасауды мақсат етті.
+    </p>
+  </div>
+</div>
+
+<!-- СТАТИСТИКА -->
+<div class="block stats">
+  <div class="stat"><h3>8</h3><p>Қызмет түрі</p></div>
+  <div class="stat"><h3>11</h3><p>Кәсіби мастер</p></div>
+  <div class="stat"><h3>2025</h3><p>Ашылған жыл</p></div>
+  <div class="stat"><h3>100%</h3><p>Клиент қанағаттануы</p></div>
+</div>
+
+<!-- САЛОН ТУРАЛЫ -->
+<div class="block">
+  <p class="text">
+    Honey Beauty Salon өз жұмысын <b>11.11.2025</b> жылы бастады.
+    Бұл күн кездейсоқ таңдалған жоқ — ол жаңару мен сұлулықтың символы.
+    Салон ашылған сәттен бастап сапа, тазалық және жеке көзқарас басты
+    қағидаға айналды.
+  </p>
+  <p class="text">
+    Бүгінгі таңда Honey Beauty Salon — заманауи жабдықталған,
+    жылы атмосферасы бар, жоғары деңгейдегі қызмет көрсететін сұлулық орталығы.
+    Біз клиентке жай ғана қызмет емес, ерекше әсер сыйлауды мақсат етеміз.
+  </p>
+</div>
+
+<!-- ҚЫЗМЕТТЕР -->
+<div class="block">
+  <h2 style="color:#d81b60;margin-top:0">Біздің қызметтер</h2>
+  <div class="list">
+    <div class="item">Маникюр және педикюр</div>
+    <div class="item">Кірпіктерді ұзарту</div>
+    <div class="item">Кірпіктерді ламинациялау</div>
+    <div class="item">Кәсіби макияж</div>
+    <div class="item">Шаш сәндеу</div>
+    <div class="item">Шугаринг</div>
+    <div class="item">Бет терісін тазалау</div>
+    <div class="item">Қас түзету және бояу</div>
+  </div>
+</div>
+
+<div class="cta">
+  <a href="index.html" class="back">← Басты бетке</a>
+</div>
+
+</section>
+
+</body>
+</html>
